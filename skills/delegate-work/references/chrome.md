@@ -88,7 +88,9 @@ Keep its Agent Use window open. If the tool cannot identify the profile it
 controls, report the ambiguity; never close other windows to force selection.
 The Node startup helper is for Codex's plugin.
 
-For 1Password sign-ins, use the [op-login skill](../../op-login/SKILL.md).
+For sign-ins, first try the [op-login skill](../../op-login/SKILL.md) (1Password
+agent vault) before asking the user; values go straight into the form, never
+into output.
 
 ## Output boundary
 

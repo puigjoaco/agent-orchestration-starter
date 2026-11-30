@@ -18,7 +18,7 @@ connector instructions.
 Merge or rebase upstream changes while retaining the fork additions; replacing
 the tree with upstream's tree removes them. Before completing a sync, inspect
 `git diff --stat upstream/main` and verify this inventory, the root notices and
-the discovery pointers in `README.md`, `instructions/CLAUDE.md` and
+the discovery pointers in `README.md` and
 `skills/delegate-work/references/chrome.md` remain present. Run:
 
 ```sh
