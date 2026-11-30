@@ -89,7 +89,7 @@ class SigninHandoffCheckTest(unittest.TestCase):
                 self.assertFalse(check.is_handoff(message))
 
     def test_real_delegated_worker_plan_passes(self):
-        message = '''Both service.example and GitHub are signed out in Chrome, so this time it has to go all the way. It should:
+        message = '''Both service.example and GitHub are signed out in the Agent Use profile, so this time it has to go all the way. It should:
 1. Learn from the vault helper that service.example uses GitHub, then click "Continue with GitHub".
 2. Sign in on GitHub with your GitHub vault login.
 3. Handle GitHub's second step. An authenticator code comes from the vault; an emailed device code comes through the email helper.
