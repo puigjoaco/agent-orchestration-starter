@@ -11,7 +11,7 @@ Read it and adapt it rather than installing it blind.
 |---|---|---|---|
 | Orchestrator (main session) | Claude Code; either provider in T3 | Claude Code | Codex |
 | Workers (implementation, refactors, tests, debugging, scripts, docs, browser, 3D) | `gpt-6.1-sol` at high, run as `codex exec` | `worker` agent, `claude-opus-5-5` at high | `gpt-6.1-sol` at high, `codex exec` |
-| Chrome work (Agent Use profile by default) | `gpt-6.1-terra` at medium with Codex's Chrome plugin | `worker` agent with Claude in Chrome | `gpt-6.1-terra` at medium with Codex's Chrome plugin |
+| Chrome work (user's normal profile) | `gpt-6.1-terra` at medium with Codex's Chrome plugin | `worker` agent with Claude in Chrome | `gpt-6.1-terra` at medium with Codex's Chrome plugin |
 | Scouts (read-only research) | `scout` agent, `claude-haiku-5-5` at xhigh | same | `gpt-6.1-terra` at high, read-only `codex exec`, with the `scout` role text |
 | Designer | `designer` agent, `claude-opus-5-5` at xhigh | same | `gpt-6.2-astra` at xhigh, `codex exec`, with the `designer` role text |
 | Advisors (4 / 2 / 3, all xhigh, all started at once) | `advisor` (`claude-fable-5-2`), `advisor` with `model: opus`, `gpt-6-astra`, `gpt-6.2-astra` | Fable and Opus `advisor` agents | `gpt-6-astra`, `gpt-6.2-astra`, `gpt-6.2-sol` |
@@ -49,13 +49,7 @@ The main session supervises and owns the result.
 - [compute-pool.json](skills/delegate-work/config/compute-pool.json): role limits and an empty host list; add only your own authorized hosts.
 - [test_compute_pool.py](skills/delegate-work/tests/test_compute_pool.py): telemetry, limits and SSH fixtures without remote access.
 - [T3 review runtime](skills/review-fix-loop/references/t3-runtime.md): authoritative review routes and tracked waits.
-- [Chrome reference](skills/delegate-work/references/chrome.md): startup, profiles, redaction and tab ownership.
-- [open_agent_chrome.py](skills/delegate-work/scripts/open_agent_chrome.py): open a named Chrome profile on Linux or macOS.
-- [agent-chrome.mjs](skills/delegate-work/scripts/agent-chrome.mjs): one-call Codex Chrome startup.
-- [chrome-output.mjs](skills/delegate-work/scripts/chrome-output.mjs): redact browser text and data at the output boundary. Best-effort tidying of what agents print, not a security boundary: unusual formats can slip through.
-- [test_open_agent_chrome.py](skills/delegate-work/tests/test_open_agent_chrome.py): isolated profile-launcher checks.
-- [agent-chrome.test.mjs](skills/delegate-work/tests/agent-chrome.test.mjs): startup, profile selection and grouping checks.
-- [chrome-output.test.mjs](skills/delegate-work/tests/chrome-output.test.mjs): redaction and runtime-wrapper checks.
+- [Chrome reference](skills/delegate-work/references/chrome.md): plugin usage and tab ownership.
 - [skills/review-fix-loop/](skills/review-fix-loop/SKILL.md): bounded review loop, reviewer routes and tree fingerprints.
 - [bin/heavy](bin/heavy): optional gate for finite resource-intensive commands.
 - [background_job_guard.py](hooks/background_job_guard.py): Claude Bash detachment check.
@@ -91,9 +85,7 @@ It checks all selected sources before writing. By default it does not edit
 Read any existing global instructions and merge rules you need before replacing them.
 
 Whole skill directories are linked, including their references, scripts and
-tests. Chrome helpers land in `~/.claude/skills/delegate-work/scripts/`, and
-also in `~/.agents/skills/delegate-work/scripts/` with `--codex`; no separate
-script installation is needed.
+tests. Browser integrations are installed separately; see [Chrome setup](#chrome-setup).
 
 Flags may be combined:
 
@@ -138,7 +130,7 @@ to `~/.claude/hooks/`. It merges registrations into `~/.claude/settings.json`,
 uses a custom Codex home, merge the same instructions and hook template into
 that home too; discover the provider's actual configuration rather than guessing.
 T3's Codex home also needs your Codex config and plugins before `@Chrome` works;
-see step 3 of [Chrome setup](#chrome-setup).
+see step 2 of [Chrome setup](#chrome-setup).
 Restart sessions to load the installed instructions and hooks. The installer
 does not install T3, subscriptions, browser integrations or credentials.
 
@@ -183,7 +175,7 @@ watching. Watching never authorizes merging.
 For requested browser work, collaborative `preview_*` tools handle local apps
 and public pages; they do not inherit your Chrome logins. Real Chrome and
 existing tabs use the role table's Chrome worker and the Chrome reference,
-after the one-time [Chrome setup](#chrome-setup), including the Agent Use profile.
+after the one-time [Chrome setup](#chrome-setup).
 Requested inline visuals use `html_preview` then `html_render`. Multi-host
 placement is optional: the bundled telemetry helper has an empty host list,
 configurable role limits and no account or machine provisioning. Keep private
@@ -204,24 +196,18 @@ python3 -m unittest discover -s hooks/tests
 
 ## Chrome setup
 
-The installer links the Chrome helpers but not the browser integrations. Do
-these steps once yourself. Agents never close or restart Chrome, so the restarts
-below are yours.
+Use your normal Chrome profile. Install and sign in to the Codex/ChatGPT or
+Claude in Chrome extension for your setup, following its documented setup.
+Keep Chrome open so the extension can connect. The installer does not install
+browser integrations. Do these steps once yourself; agents never close or
+restart Chrome, so the restarts below are yours.
 
-### 1. Create the Agent Use profile
-
-Create a Chrome profile named `Agent Use` with only the agent extensions:
-Codex/ChatGPT, Claude in Chrome, or both for your setup. Install and sign in to
-those extensions in that profile, then restart Chrome. Keep an Agent Use window
-open so agents can connect. Agents use your personal profile only for tasks that
-name a tab there or need your open tabs.
-
-### 2. Connect Claude in Chrome (Claude only or Codex + Claude)
+### 1. Connect Claude in Chrome (Claude only or Codex + Claude)
 
 Run `claude` in a terminal, type `/chrome` and enable it, then restart Chrome.
 This registers the connector Claude Code uses to reach the extension.
 
-### 3. Give T3's Codex the Chrome plugin (T3 only)
+### 2. Give T3's Codex the Chrome plugin (T3 only)
 
 T3 runs Codex with its own home folder, so `@Chrome` and `node_repl` are missing
 there until that folder has the Chrome plugin. Install and enable the Chrome
@@ -293,28 +279,11 @@ there as well. Open a new T3 thread afterwards; threads that are already open
 keep the old setup. Chrome's Codex connector works without the ChatGPT desktop
 app running.
 
-### Opening the profile
-
-Open the Agent Use profile manually, or run the installed opener:
-
-```sh
-python3 ~/.agents/skills/delegate-work/scripts/open_agent_chrome.py
-```
-
-For Claude only, use `~/.claude/skills/delegate-work/scripts/open_agent_chrome.py`
-instead. `--name 'Custom profile'` selects another configured profile name.
-The Codex startup helper opens the requested profile automatically when it
-is disconnected; if its runtime cannot spawn processes, run the opener in the shell.
-See the [Chrome quick start](skills/delegate-work/references/chrome.md), including
-custom profile names and the default Codex plugin path. The Codex helper needs
-Node.js and the Chrome plugin's `node_repl` tool; Claude only uses Claude in Chrome.
-
-Run the Chrome helper checks with:
-
-```sh
-python3 -m unittest discover -s skills/delegate-work/tests
-node --test skills/delegate-work/tests/*.test.mjs
-```
+Use `@chrome` and follow the installed plugin's instructions. Claude only uses
+Claude in Chrome in the same normal profile. Agents open their own new tabs
+and close only tabs they created. Existing tabs require an explicit task and
+an exact title/URL match; agents preserve drafts and leave user tabs open.
+See the [Chrome reference](skills/delegate-work/references/chrome.md).
 
 ## Website sign-ins
 
