@@ -88,6 +88,8 @@ Keep its Agent Use window open. If the tool cannot identify the profile it
 controls, report the ambiguity; never close other windows to force selection.
 The Node startup helper is for Codex's plugin.
 
+For 1Password sign-ins, use the [op-login skill](../../op-login/SKILL.md).
+
 ## Output boundary
 
 `say` redacts URL query values, fragments, credentials, obvious token strings

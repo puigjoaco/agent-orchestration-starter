@@ -206,6 +206,10 @@ passwords and codes must never enter chat, reports, briefs, files, commits or
 memory. Otherwise ask the user to sign in. Stop on a tool refusal or failure,
 missing login, or ambiguous account; never guess or retry a refusal.
 
+For sign-ins, Chrome workers first try the op-login skill (1Password agent
+vault); values go straight into the form, never into output. Ask the user only
+if no login matches, several match, or the helper refuses.
+
 Complete simple human checks: a checkbox, "Verify you are human", "Continue" or
 press-and-hold. Never use a CAPTCHA-solving service. Ask the user for image,
 audio or puzzle challenges. When two-factor defaults to a passkey, push or SMS,
