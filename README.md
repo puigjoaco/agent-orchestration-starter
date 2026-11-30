@@ -5,12 +5,6 @@ The main session plans and delegates; role-specific children do
 scoped work, and a fresh reviewer checks each review round before commits.
 Read it and adapt it rather than installing it blind.
 
-## Fork addition
-
-[op-login](skills/op-login/SKILL.md) restores 1Password agent-vault sign-ins.
-Keep `skills/op-login` when syncing upstream; see [FORK.md](FORK.md) for the
-fork inventory and sync checks.
-
 ## Roles
 
 | Role | Codex + Claude (default) | Claude only | Codex only |
