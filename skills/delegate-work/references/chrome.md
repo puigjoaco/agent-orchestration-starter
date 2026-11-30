@@ -3,9 +3,9 @@
 Real Chrome work uses `gpt-6.1-terra` at medium with Codex's Chrome plugin
 in Codex + Claude and Codex only. Use `@chrome`, read the installed plugin's
 instructions, and follow its documented bootstrap and APIs through `node_repl`.
-Use the user's normal Chrome profile. Open your own new tabs for the task.
+Open your own new tabs for the task.
 
-In Claude only, use a `worker` with Claude in Chrome in the same normal profile,
+In Claude only, use a `worker` with Claude in Chrome,
 following that integration's instructions. Keep Chrome open so its extension
 can connect; never close or restart Chrome to establish a connection. If the
 connected browser is ambiguous, report it rather than guessing.

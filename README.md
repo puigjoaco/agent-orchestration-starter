@@ -11,7 +11,7 @@ Read it and adapt it rather than installing it blind.
 |---|---|---|---|
 | Orchestrator (main session) | Claude Code; either provider in T3 | Claude Code | Codex |
 | Workers (implementation, refactors, tests, debugging, scripts, docs, browser, 3D) | `gpt-6.1-sol` at high, run as `codex exec` | `worker` agent, `claude-opus-5-5` at high | `gpt-6.1-sol` at high, `codex exec` |
-| Chrome work (user's normal profile) | `gpt-6.1-terra` at medium with Codex's Chrome plugin | `worker` agent with Claude in Chrome | `gpt-6.1-terra` at medium with Codex's Chrome plugin |
+| Chrome work | `gpt-6.1-terra` at medium with Codex's Chrome plugin | `worker` agent with Claude in Chrome | `gpt-6.1-terra` at medium with Codex's Chrome plugin |
 | Scouts (read-only research) | `scout` agent, `claude-haiku-5-5` at xhigh | same | `gpt-6.1-terra` at high, read-only `codex exec`, with the `scout` role text |
 | Designer | `designer` agent, `claude-opus-5-5` at xhigh | same | `gpt-6.2-astra` at xhigh, `codex exec`, with the `designer` role text |
 | Advisors (4 / 2 / 3, all xhigh, all started at once) | `advisor` (`claude-fable-5-2`), `advisor` with `model: opus`, `gpt-6-astra`, `gpt-6.2-astra` | Fable and Opus `advisor` agents | `gpt-6-astra`, `gpt-6.2-astra`, `gpt-6.2-sol` |
@@ -196,7 +196,7 @@ python3 -m unittest discover -s hooks/tests
 
 ## Chrome setup
 
-Use your normal Chrome profile. Install and sign in to the Codex/ChatGPT or
+Install and sign in to the Codex/ChatGPT or
 Claude in Chrome extension for your setup, following its documented setup.
 Keep Chrome open so the extension can connect. The installer does not install
 browser integrations. Do these steps once yourself; agents never close or
@@ -280,7 +280,7 @@ keep the old setup. Chrome's Codex connector works without the ChatGPT desktop
 app running.
 
 Use `@chrome` and follow the installed plugin's instructions. Claude only uses
-Claude in Chrome in the same normal profile. Agents open their own new tabs
+Claude in Chrome. Agents open their own new tabs
 and close only tabs they created. Existing tabs require an explicit task and
 an exact title/URL match; agents preserve drafts and leave user tabs open.
 See the [Chrome reference](skills/delegate-work/references/chrome.md).

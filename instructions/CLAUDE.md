@@ -194,11 +194,11 @@ rewrite it safely where possible; do not bypass a permission requirement.
 
 ## Website sign-ins
 
-Chrome workers follow delegate-work's Chrome reference in the user's normal
-Chrome profile. Open new tabs; close only tabs you created. Touch existing tabs
-only when the task names them, claiming by exact title and URL; never guess.
-Preserve drafts and leave user tabs open. Keep Chrome open so its extension can
-connect; never close or restart Chrome.
+Chrome workers follow delegate-work's Chrome reference. Open new tabs; close
+only tabs you created. Touch existing tabs only when the task names them,
+claiming by exact title and URL; never guess. Preserve drafts and leave user
+tabs open. Keep Chrome open so its extension can connect; never close or
+restart Chrome.
 
 If the user explicitly connects a password manager or email tool for agent
 sign-ins, use it for signing in only, within their approval and the tool's rules.
