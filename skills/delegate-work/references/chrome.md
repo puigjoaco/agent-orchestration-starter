@@ -20,6 +20,11 @@ Import in the next call, then run startup alone in another call:
 }));
 ```
 
+Never pick a browser through the plugin's own default or `@Chrome` alone; it
+can attach to the user's personal profile. Startup goes through
+`startAgentChrome` (or the existing-tab flow below), and the report names the
+connected `profileName`.
+
 `chromeRepl` is the redacting wrapper; keep the runtime global intact.
 Use a URL from the brief. A throwing call keeps no new declarations; initialize
 `var x = null;` in one call and assign it in another. Do not hide bindings inside

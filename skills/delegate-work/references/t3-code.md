@@ -222,15 +222,17 @@ authoritative review loop before publication.
 
 ## Browser and visuals
 
-For requested browser work without a need for real Chrome, use `preview_status`
-first, then `preview_open` if no suitable tab can be automated. Prefer snapshot
-locators. Correct actionable errors; switch only when tools are absent, opening
-reports unsupported, the user asks, or two calls fail on one step (quote the
-error). Collaborative previews do not inherit Chrome logins.
+All browser work, including local pages and requests for a "browser", uses
+the Chrome worker in the `Agent Use` profile, not T3's built-in browser. Use
+`preview_status`/`preview_open` only when the user names T3's built-in browser
+or preview; collaborative previews do not inherit Chrome logins.
 
-For real Chrome, existing user tabs or a Chrome request, use the Chrome worker
-in the role table and include `Use @Chrome; first read` plus the installed
-delegate-work `references/chrome.md` path in its brief. Follow that reference's
+Give the Chrome worker (role table) a brief with `Use @Chrome; first read` plus
+the installed delegate-work `references/chrome.md` path, tell it to start only
+through `startAgentChrome` (or that reference's existing-tab flow for an assigned
+tab) and to report the connected `profileName`. Reject a
+report from any other profile unless the task named that profile or its tabs.
+Follow that reference's
 startup, profile, redaction and tab ownership rules. If a Codex child reports
 `@Chrome` or `node_repl` missing, T3's Codex home lacks the user's Codex setup.
 Follow step 3 of the README's Chrome setup: read `homePath` from T3's settings,

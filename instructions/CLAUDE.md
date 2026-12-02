@@ -55,8 +55,10 @@ the existing CLI review route, even in T3; advisory tasks cannot approve it.
 Use completion notifications and returned continuations for delegated/background
 work. Link PRs on creation, takeover or push; watch pending checks/reviews with
 `watch_pull_request`, and unwatch before final handback. Follow the PR skills'
-T3 rules. Use collaborative previews for requested browser work and the Chrome
-worker for real Chrome. Track and clean up only task-owned resources. New
+T3 rules. All browser work, including requests for a "browser", goes to the
+Chrome worker in the `Agent Use` profile, never T3's built-in browser; use
+collaborative previews only when the user names T3's built-in browser or
+preview. Track and clean up only task-owned resources. New
 top-level threads require an explicit user request; ordinary delegation remains
 child work. Read named threads before reporting on them and use their returned
 links. Use `t3_thread_organize` when asked to settle a thread.
